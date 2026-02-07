@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Feedback</h1>
+    <form id="feedbackForm">
+      <input id="rating" type="number" min="1" max="5" placeholder="Rating 1-5" required>
+      <textarea id="comment" placeholder="Comment" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+    <h2>Existing Feedback</h2>
+    <div id="feedbackContainer"></div>
+    <a href="student-dashboard.html">Back</a>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>

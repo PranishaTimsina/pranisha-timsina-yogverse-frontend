@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructor Dashboard - YOGVERSE</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-wrapper">
+    <aside class="sidebar">
+      <h2 class="sidebar-title">Instructor Dashboard</h2>
+      <nav class="sidebar-nav">
+        <a href="#" data-section="create-class" class="sidebar-link active">
+          <i class="fas fa-plus-circle"></i> Create Class
+        </a>
+        <a href="#" data-section="my-classes" class="sidebar-link">
+          <i class="fas fa-list-ul"></i> My Classes
+        </a>
+        <a href="#" data-section="bookings" class="sidebar-link">
+          <i class="fas fa-calendar-check"></i> Bookings
+        </a>
+        <a href="#" data-section="payments" class="sidebar-link">
+          <i class="fas fa-wallet"></i> Payments
+        </a>
+        <a href="chat.html" class="sidebar-link">
+          <i class="fas fa-comments"></i> Chat
+        </a>
+        <div class="sidebar-spacer"></div>
+        <a href="#" onclick="logout()" class="sidebar-link logout">
+          <i class="fas fa-power-off"></i> Logout
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section id="create-class" class="dashboard-section active">
+        <h1>Create New Class</h1>
+        <form id="createClassForm" class="dashboard-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="classType">Class Type</label>
+              <select id="classType" required>
+                <option value="">Select Type</option>
+                <option value="Yoga">Yoga</option>
+                <option value="Reiki">Reiki</option>
+                <option value="Meditation">Meditation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="classMode">Mode</label>
+              <select id="classMode" required>
+                <option value="">Select Mode</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="classDate">Date</label>
+              <input type="date" id="classDate" required>
+            </div>
+            <div class="form-group">
+              <label for="classTime">Time</label>
+              <input type="time" id="classTime" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="classDuration">Duration (minutes)</label>
+              <input type="number" id="classDuration" placeholder="e.g., 60" required>
+            </div>
+            <div class="form-group">
+              <label for="classMaxSeats">Max Spots</label>
+              <input type="number" id="classMaxSeats" placeholder="e.g., 20" required>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label for="classFee">Fee ($)</label>
+            <input type="number" step="0.01" id="classFee" placeholder="e.g., 25.00" required>
+          </div>
+          <div class="form-group full-width">
+            <label for="classVideoLink">Video Link (optional)</label>
+            <input type="url" id="classVideoLink" placeholder="e.g., https://zoom.us/j/123">
+          </div>
+          <div class="form-group full-width">
+            <label for="classImageUrl">Image URL (optional)</label>
+            <input type="url" id="classImageUrl" placeholder="e.g., https://example.com/image.jpg">
+          </div>
+          <button type="submit" class="btn-submit">Create Class</button>
+        </form>
+      </section>
+
+      <section id="my-classes" class="dashboard-section">
+        <h1>My Classes</h1>
+        <div id="classesContainer" class="content-list"></div>
+      </section>
+
+      <section id="bookings" class="dashboard-section">
+        <h1>Bookings</h1>
+        <div id="bookingsContainer" class="content-list"></div>
+      </section>
+
+      <section id="payments" class="dashboard-section">
+        <h1>Payments</h1>
+        <div id="paymentsContainer" class="content-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeEditModal()">×</span>
+      <h2>Edit Class</h2>
+      <form id="editClassForm" class="dashboard-form">
+        <input type="hidden" id="editClassId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editClassType">Class Type</label>
+            <select id="editClassType" required>
+              <option value="">Select Type</option>
+              <option value="Yoga">Yoga</option>
+              <option value="Reiki">Reiki</option>
+              <option value="Meditation">Meditation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editClassMode">Mode</label>
+            <select id="editClassMode" required>
+              <option value="">Select Mode</option>
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editClassDate">Date</label>
+            <input type="date" id="editClassDate" required>
+          </div>
+          <div class="form-group">
+            <label for="editClassTime">Time</label>
+            <input type="time" id="editClassTime" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editClassDuration">Duration (minutes)</label>
+            <input type="number" id="editClassDuration" min="1" required>
+          </div>
+          <div class="form-group">
+            <label for="editClassMaxSeats">Max Spots</label>
+            <input type="number" id="editClassMaxSeats" min="1" required>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="editClassFee">Fee ($)</label>
+          <input type="number" step="0.01" id="editClassFee" min="0" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="editClassVideoLink">Video Link (optional)</label>
+          <input type="url" id="editClassVideoLink" placeholder="https://zoom.us/j/...">
+        </div>
+
+        <div class="form-group full-width">
+          <label for="editClassImageUrl">Image URL (optional)</label>
+          <input type="url" id="editClassImageUrl" placeholder="https://example.com/image.jpg">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Save Changes</button>
+          <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/classes.js"></script>
+  <script src="js/bookings.js"></script>
+  <script src="js/payments.js"></script>
+  <script src="js/instructor.js"></script>
+</body>
+</html>

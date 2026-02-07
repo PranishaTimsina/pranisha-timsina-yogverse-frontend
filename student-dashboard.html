@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - YOGVERSE</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-wrapper">
+    <aside class="sidebar">
+      <h2 class="sidebar-title">Student Dashboard</h2>
+      <nav class="sidebar-nav">
+        <a href="#" data-section="upcoming-classes" class="sidebar-link active">
+          <i class="fas fa-calendar-alt"></i> Upcoming Classes
+        </a>
+        <a href="#" data-section="my-bookings" class="sidebar-link">
+          <i class="fas fa-bookmark"></i> My Bookings
+        </a>
+        <a href="chat.html" class="sidebar-link">
+          <i class="fas fa-comments"></i> Chat
+        </a>
+        <a href="#" data-section="feedback" class="sidebar-link">
+          <i class="fas fa-star"></i> Feedback
+        </a>
+        <a href="classes.html" class="sidebar-link">
+          <i class="fas fa-search"></i> Browse Classes
+        </a>
+        <div class="sidebar-separator"></div>
+        <a href="#" onclick="logout()" class="sidebar-link logout">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section id="upcoming-classes" class="dashboard-section active">
+        <h1>Upcoming Classes</h1>
+        <div id="upcomingClassesContainer" class="content-grid">
+          <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading upcoming classes...</div>
+        </div>
+      </section>
+
+      <section id="my-bookings" class="dashboard-section">
+        <h1>My Bookings</h1>
+        <div id="bookingsContainer" class="content-grid">
+          <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading your bookings...</div>
+        </div>
+      </section>
+
+      <section id="feedback" class="dashboard-section">
+        <h1>Give Feedback</h1>
+        <p>Rate and comment on completed classes.</p>
+        <div id="completedClassesContainer" class="content-grid">
+          <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading completed classes...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="paymentModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('paymentModal')">×</span>
+      <h2>Select Payment Method</h2>
+      <form id="paymentForm">
+        <div class="form-group">
+          <label>Choose Payment Option</label>
+          <select id="paymentMethod" required>
+            <option value="">-- Select --</option>
+            <option value="esewa">eSewa</option>
+            <option value="khalti">Khalti</option>
+            <option value="phonepay">PhonePay</option>
+            <option value="paypal">PayPal</option>
+            <option value="cod">Cash on Delivery (COD)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-confirm">Confirm Payment</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="feedbackModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('feedbackModal')">×</span>
+      <h2>Rate & Review</h2>
+      <form id="feedbackForm">
+        <div class="form-group">
+          <label>Your Rating</label>
+          <div class="rating-stars">
+            <i class="far fa-star" data-value="1"></i>
+            <i class="far fa-star" data-value="2"></i>
+            <i class="far fa-star" data-value="3"></i>
+            <i class="far fa-star" data-value="4"></i>
+            <i class="far fa-star" data-value="5"></i>
+          </div>
+          <input type="hidden" id="rating" required>
+        </div>
+        <div class="form-group">
+          <label>Your Comment</label>
+          <textarea id="comment" rows="5" placeholder="Tell us about your experience..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit-feedback">Submit Feedback</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

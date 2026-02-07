@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - YOGVERSE</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-wrapper">
+    <aside class="sidebar">
+      <h2 class="sidebar-title">Admin Dashboard</h2>
+      <nav class="sidebar-nav">
+        <a href="#" data-section="overview" class="sidebar-link active">
+          <i class="fas fa-tachometer-alt"></i> Overview
+        </a>
+        <a href="#" data-section="manage-classes" class="sidebar-link">
+          <i class="fas fa-chalkboard-teacher"></i> Manage Classes
+        </a>
+        <a href="#" data-section="manage-users" class="sidebar-link">
+          <i class="fas fa-users"></i> Manage Users
+        </a>
+        <a href="#" data-section="bookings" class="sidebar-link">
+          <i class="fas fa-book"></i> Bookings
+        </a>
+        <a href="chat.html" class="sidebar-link">
+          <i class="fas fa-comments"></i> Chat Support
+        </a>
+        <div class="sidebar-separator"></div>
+        <a href="#" onclick="logout()" class="sidebar-link logout">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section id="overview" class="dashboard-section active">
+        <h1>Welcome, Admin</h1>
+        <p>Manage users, classes, bookings, and more.</p>
+        <div class="quick-stats">
+          <div class="stat-card big-stat">
+            <i class="fas fa-users stat-icon"></i>
+            <h3>Total Users</h3>
+            <p id="totalUsers" class="big-number">Loading...</p>
+          </div>
+          <div class="stat-card big-stat">
+            <i class="fas fa-chalkboard-teacher stat-icon"></i>
+            <h3>Active Classes</h3>
+            <p id="activeClasses" class="big-number">Loading...</p>
+          </div>
+          <div class="stat-card big-stat">
+            <i class="fas fa-calendar-check stat-icon"></i>
+            <h3>Total Bookings</h3>
+            <p id="totalBookings" class="big-number">Loading...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="manage-classes" class="dashboard-section">
+        <div class="section-header">
+          <h1>Manage Classes</h1>
+          <button class="big-btn create-btn" onclick="showCreateClassModal()">
+            <i class="fas fa-plus-circle"></i> Create New Class
+          </button>
+        </div>
+        <div id="classesContainer" class="content-grid"></div>
+      </section>
+
+      <section id="manage-users" class="dashboard-section">
+        <div class="section-header">
+          <h1>Manage Users</h1>
+          <button class="big-btn create-btn" onclick="showCreateUserModal()">
+            <i class="fas fa-user-plus"></i> Add New User
+          </button>
+        </div>
+        <div id="usersContainer" class="content-grid"></div>
+      </section>
+
+      <section id="bookings" class="dashboard-section">
+        <div class="section-header">
+          <h1>All Bookings</h1>
+        </div>
+        <div id="bookingsContainer" class="content-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="create-class-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('create-class-modal')">×</span>
+      <h2>Create New Class</h2>
+      <form id="create-class-form" class="modal-form">
+        <div class="form-group">
+          <label for="class-type">Type *</label>
+          <select id="class-type" required>
+            <option value="">Select Type</option>
+            <option value="Yoga">Yoga</option>
+            <option value="Reiki">Reiki</option>
+            <option value="Meditation">Meditation</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="class-mode">Mode *</label>
+          <select id="class-mode" required>
+            <option value="">Select Mode</option>
+            <option value="Online">Online</option>
+            <option value="Offline">Offline</option>
+          </select>
+        </div>
+
+        <div class="form-group half">
+          <label for="class-date">Date *</label>
+          <input type="date" id="class-date" required>
+        </div>
+
+        <div class="form-group half">
+          <label for="class-time">Time *</label>
+          <input type="time" id="class-time" required>
+        </div>
+
+        <div class="form-group half">
+          <label for="class-duration">Duration (minutes) *</label>
+          <input type="number" id="class-duration" min="15" required placeholder="e.g., 60">
+        </div>
+
+        <div class="form-group half">
+          <label for="class-fee">Fee ($) *</label>
+          <input type="number" id="class-fee" step="0.01" required placeholder="e.g., 20.00">
+        </div>
+
+        <div class="form-group half">
+          <label for="class-max-seats">Max Seats *</label>
+          <input type="number" id="class-max-seats" min="1" required placeholder="e.g., 10">
+        </div>
+
+        <div class="form-group half">
+          <label for="class-video-link">Video Link (optional)</label>
+          <input type="url" id="class-video-link" placeholder="https://zoom.us/...">
+        </div>
+
+        <div class="form-group">
+          <label for="class-image-url">Image URL (optional)</label>
+          <input type="url" id="class-image-url" placeholder="https://example.com/image.jpg">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="big-btn create-btn">Create Class</button>
+          <button type="button" class="big-btn cancel-btn" onclick="closeModal('create-class-modal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="edit-class-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('edit-class-modal')">×</span>
+      <h2>Edit Class</h2>
+      <form id="edit-class-form" class="modal-form">
+        <input type="hidden" id="edit-class-id">
+
+        <div class="form-group">
+          <label for="edit-type">Type *</label>
+          <select id="edit-type" required>
+            <option value="Yoga">Yoga</option>
+            <option value="Reiki">Reiki</option>
+            <option value="Meditation">Meditation</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-mode">Mode *</label>
+          <select id="edit-mode" required>
+            <option value="Online">Online</option>
+            <option value="Offline">Offline</option>
+          </select>
+        </div>
+
+        <div class="form-group half">
+          <label for="edit-date">Date *</label>
+          <input type="date" id="edit-date" required>
+        </div>
+
+        <div class="form-group half">
+          <label for="edit-time">Time *</label>
+          <input type="time" id="edit-time" required>
+        </div>
+
+        <div class="form-group half">
+          <label for="edit-duration">Duration (minutes) *</label>
+          <input type="number" id="edit-duration" min="15" required placeholder="e.g., 60">
+        </div>
+
+        <div class="form-group half">
+          <label for="edit-fee">Fee ($) *</label>
+          <input type="number" id="edit-fee" step="0.01" required placeholder="e.g., 20.00">
+        </div>
+
+        <div class="form-group half">
+          <label for="edit-max-seats">Max Seats *</label>
+          <input type="number" id="edit-max-seats" min="1" required placeholder="e.g., 10">
+        </div>
+
+        <div class="form-group half">
+          <label for="edit-video-link">Video Link (optional)</label>
+          <input type="url" id="edit-video-link" placeholder="https://zoom.us/...">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-image-url">Image URL (optional)</label>
+          <input type="url" id="edit-image-url" placeholder="https://example.com/image.jpg">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="big-btn save-btn">Save Changes</button>
+          <button type="button" class="big-btn cancel-btn" onclick="closeModal('edit-class-modal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="user-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('user-modal')">×</span>
+      <h2 id="user-modal-title">Add New User</h2>
+      <form id="user-form" class="modal-form">
+        <input type="hidden" id="user-id">
+
+        <div class="form-group">
+          <label for="user-name">Full Name *</label>
+          <input type="text" id="user-name" required placeholder="Enter full name">
+        </div>
+
+        <div class="form-group">
+          <label for="user-email">Email *</label>
+          <input type="email" id="user-email" required placeholder="Enter email address">
+        </div>
+
+        <div class="form-group">
+          <label for="user-password">Password * <small>(leave blank when editing)</small></label>
+          <input type="password" id="user-password" placeholder="Enter password">
+        </div>
+
+        <div class="form-group">
+          <label for="user-role">Role *</label>
+          <select id="user-role" required>
+            <option value="student">Student</option>
+            <option value="instructor">Instructor</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="big-btn save-btn">Save User</button>
+          <button type="button" class="big-btn cancel-btn" onclick="closeModal('user-modal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

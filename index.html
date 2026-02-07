@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOGVERSE - Transform Your Mind, Body & Soul</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .testimonial-card {
+      background: rgba(30, 10, 60, 0.7);
+      border-radius: 16px;
+      padding: 1.8rem;
+      text-align: center;
+      border: 1px solid rgba(155, 89, 182, 0.3);
+      transition: all 0.3s ease;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(138, 43, 226, 0.3);
+    }
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8e44ad, #9b59b6);
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .rating {
+      color: #f1c40f;
+      font-size: 1.4rem;
+      margin: 0.8rem 0;
+    }
+
+    .testimonial-loading,
+    .testimonial-empty,
+    .testimonial-error {
+      text-align: center;
+      padding: 3rem 0;
+      font-size: 1.1rem;
+    }
+    .testimonial-loading { color: #d7bdf5; }
+    .testimonial-empty { color: #9575cd; }
+    .testimonial-error { color: #ff7675; }
+
+    .btn-book-now {
+      background: linear-gradient(135deg, #8e44ad, #9b59b6);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4);
+    }
+    .btn-book-now:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(142, 68, 173, 0.6);
+    }
+
+    .logo-link {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .logo-link:hover {
+      opacity: 0.9;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .why-choose {
+      padding: 80px 0;
+      background: rgba(20, 5, 50, 0.8);
+      text-align: center;
+    }
+    .why-choose h2 {
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .why-card {
+      background: rgba(30, 10, 60, 0.7);
+      border-radius: 16px;
+      padding: 2.5rem 1.8rem;
+      border: 1px solid rgba(155, 89, 182, 0.25);
+      transition: all 0.35s ease;
+      backdrop-filter: blur(8px);
+    }
+    .why-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 50px rgba(138, 43, 226, 0.35);
+      border-color: #9b59b6;
+    }
+    .why-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.2rem;
+      color: #9b59b6;
+    }
+    .why-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: white;
+    }
+    .why-card p {
+      color: #ddd;
+      line-height: 1.6;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <a href="index.html" class="logo-link">
+        <div class="logo">
+          <span class="emoji">🧘‍♀️</span> YOGVERSE
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="classes.html">Classes</a>
+        <a href="auth.html" id="authMenuLink">Login</a>
+        <a href="auth.html" class="btn-signup">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <h1>Transform Your Mind, Body & Soul</h1>
+      <p>Join thousands of students on their wellness journey with premium Yoga, Reiki, and Meditation classes.</p>
+      <a href="classes.html" class="btn-view-all">
+        <span>View All Classes</span>
+        <i class="fas fa-arrow-right arrow-icon"></i>
+      </a>
+    </div>
+  </section>
+
+  <section class="featured-classes">
+    <div class="container">
+      <h2>Featured Classes</h2>
+      <div id="featuredClassesGrid" class="classes-grid"></div>
+    </div>
+  </section>
+
+  <section class="why-choose">
+    <div class="container">
+      <h2>Why Choose YOGVERSE?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-user-tie"></i></div>
+          <h3>Expert Instructors</h3>
+          <p>Learn from certified professionals with years of experience in yoga, reiki, and meditation</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-globe"></i></div>
+          <h3>Online & In-Person</h3>
+          <p>Join classes from anywhere or visit our beautiful studios for an immersive experience</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="far fa-calendar-check"></i></div>
+          <h3>Flexible Schedule</h3>
+          <p>Choose from multiple time slots to fit your busy lifestyle</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Secure Payments</h3>
+          <p>Safe and encrypted payment processing for your peace of mind</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <h2>What Our Students Say</h2>
+      <div id="testimonialsContainer" class="testimonial-grid">
+        <div class="testimonial-loading">
+          <i class="fas fa-spinner fa-spin"></i> Loading real student reviews...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Start Your Wellness Journey Today</h2>
+      <p>Join hundreds of students finding peace and strength with YOGVERSE.</p>
+      <button class="btn-primary large" onclick="window.location.href='auth.html'">Sign Up Now</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>🧘‍♀️ YOGVERSE</h3>
+          <p>Your journey to wellness starts here.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="auth.html">Login</a></li>
+            <li><a href="auth.html">Sign Up</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>📧 hello@yogverse.com</p>
+          <p>📞 +977 123-456789</p>
+          <p>📍 Kathmandu, Nepal</p>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 YOGVERSE. All rights reserved. Designed with ❤️ for your wellness journey.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const DEFAULT_IMAGES = {
+      Yoga: 'https://images.unsplash.com/photo-1601925268362-91f20b90d0a1',
+      Reiki: 'https://images.unsplash.com/photo-1599900555414-3d2487cfae5f',
+      Meditation: 'https://images.unsplash.com/photo-1517486430290-35657bdcef51',
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFeaturedClasses();
+      loadTestimonials();
+      updateAuthMenu();
+    });
+
+    function updateAuthMenu() {
+      const token = localStorage.getItem('token');
+      const role = localStorage.getItem('role');
+      const authLink = document.querySelector('nav a[href="auth.html"]');
+
+      if (token && role) {
+        authLink.textContent = 'Dashboard';
+        authLink.href = role === 'admin' ? 'admin-dashboard.html' :
+                        role === 'instructor' ? 'instructor-dashboard.html' :
+                        'student-dashboard.html';
+      } else {
+        authLink.textContent = 'Login';
+        authLink.href = 'auth.html';
+      }
+    }
+
+    async function loadFeaturedClasses() {
+      try {
+        const res = await fetch('/api/classes');
+        const classes = await res.json();
+        const featured = classes.filter(cls => cls.featured === true).slice(0, 3);
+
+        const container = document.getElementById('featuredClassesGrid');
+        container.innerHTML = '';
+
+        if (featured.length === 0) {
+          container.innerHTML = '<p style="text-align:center; color:#ccc;">No featured classes yet.</p>';
+          return;
+        }
+
+        featured.forEach(cls => {
+          const imgSrc = cls.image_url || DEFAULT_IMAGES[cls.type] || 'https://via.placeholder.com/400x250?text=Class';
+          container.innerHTML += `
+            <div class="class-card">
+              <img src="${imgSrc}" alt="${cls.type}">
+              <span class="type-badge">${cls.type}</span>
+              <h3>${cls.type} Session</h3>
+              <p>Instructor - ${cls.duration} min</p>
+              <p>$${cls.fee} | ${cls.max_seats - (cls.booked || 0)}/${cls.max_seats} spots</p>
+              <button class="btn-book-now" onclick="bookClass(${cls.id})">Book Now</button>
+            </div>
+          `;
+        });
+      } catch (err) {
+        console.error('Featured classes error:', err);
+        document.getElementById('featuredClassesGrid').innerHTML = '<p style="text-align:center; color:#ccc;">No featured classes available.</p>';
+      }
+    }
+
+    async function loadTestimonials() {
+      const container = document.getElementById('testimonialsContainer');
+      container.innerHTML = `
+        <div class="testimonial-loading">
+          <i class="fas fa-spinner fa-spin"></i> Loading real student reviews...
+        </div>
+      `;
+
+      try {
+        const res = await fetch('/api/public/testimonials');
+        if (!res.ok) {
+          throw new Error(`Server error: ${res.status}`);
+        }
+        const feedbacks = await res.json();
+
+        console.log('Latest 3 feedback (public):', feedbacks);
+
+        container.innerHTML = '';
+
+        if (!Array.isArray(feedbacks) || feedbacks.length === 0) {
+          container.innerHTML = `
+            <p class="testimonial-empty">
+              No reviews yet. Be the first to share your experience!
+            </p>
+          `;
+          return;
+        }
+
+        feedbacks.forEach(fb => {
+          const stars = '★'.repeat(Math.round(fb.rating || 0)) + '☆'.repeat(5 - Math.round(fb.rating || 0));
+          const avatarInitial = fb.student_name ? fb.student_name.charAt(0).toUpperCase() : '?';
+
+          const card = document.createElement('div');
+          card.className = 'testimonial-card';
+          card.innerHTML = `
+            <div class="avatar">${avatarInitial}</div>
+            <h4>${fb.student_name || 'Anonymous Student'}</h4>
+            <div class="rating">${stars}</div>
+            <p>"${(fb.comment || '').substring(0, 120)}${(fb.comment || '').length > 120 ? '...' : ''}"</p>
+            ${fb.class_type ? `<p class="class-type">Class: ${fb.class_type}</p>` : ''}
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        container.innerHTML = `
+          <p class="testimonial-error">
+            Failed to load reviews: ${err.message}<br>
+            (Check if backend is running and endpoint exists)
+          </p>
+        `;
+        console.error('Testimonials load error:', err);
+      }
+    }
+
+    function bookClass(classId) {
+      if (localStorage.getItem('token')) {
+        fetch('/api/bookings/book', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          },
+          body: JSON.stringify({ class_id: classId })
+        })
+        .then(res => res.json())
+        .then(data => alert(data.msg || 'Class booked successfully!'))
+        .catch(err => alert('Error booking: ' + err.message));
+      } else {
+        localStorage.setItem('redirectAfterLogin', window.location.href);
+        window.location.href = 'auth.html';
+      }
+    }
+  </script>
+</body>
+</html>

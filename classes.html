@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classes - YOGVERSE</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .logo-link {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .logo-link:hover {
+      opacity: 0.9;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-book-now {
+      background: linear-gradient(135deg, #8e44ad, #9b59b6);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4);
+    }
+    .btn-book-now:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(142, 68, 173, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <a href="index.html" class="logo-link">
+        <div class="logo">
+          <span class="emoji">🧘‍♀️</span> YOGVERSE
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="classes.html">Classes</a>
+        <a href="#" id="authMenuLink">Login</a>
+        <a href="auth.html" class="btn-signup">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="classes-section">
+    <div class="container">
+      <h1>Discover Your Perfect Class</h1>
+
+      <div class="filters simple-filters">
+        <input type="text" id="searchInput" placeholder="Search classes..." class="search-input">
+
+        <select id="typeFilter" class="type-select">
+          <option value="">All Types</option>
+          <option value="Yoga">Yoga</option>
+          <option value="Reiki">Reiki</option>
+          <option value="Meditation">Meditation</option>
+        </select>
+
+        <button class="btn-clear" onclick="clearFilters()">Clear</button>
+      </div>
+
+      <p id="classCount">Showing 0 classes</p>
+
+      <div id="classesGrid" class="classes-grid">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>🧘‍♀️ YOGVERSE</h3>
+          <p>Your journey to wellness starts here.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="auth.html">Login</a></li>
+            <li><a href="auth.html">Sign Up</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>📧 hello@yogverse.com</p>
+          <p>📞 +977 123-456789</p>
+          <p>📍 Kathmandu, Nepal</p>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 YOGVERSE. All rights reserved. Designed with ❤️ for your wellness journey.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const DEFAULT_IMAGES = {
+      Yoga: 'https://images.unsplash.com/photo-1601925268362-91f20b90d0a1',
+      Reiki: 'https://images.unsplash.com/photo-1599900555414-3d2487cfae5f',
+      Meditation: 'https://images.unsplash.com/photo-1517486430290-35657bdcef51',
+    };
+
+    let allClasses = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAllClasses();
+      updateAuthMenu();
+      document.getElementById('searchInput')?.addEventListener('input', filterClasses);
+      document.getElementById('typeFilter')?.addEventListener('change', filterClasses);
+    });
+
+    function updateAuthMenu() {
+      const token = localStorage.getItem('token');
+      const role = localStorage.getItem('role');
+      const authLink = document.getElementById('authMenuLink');
+
+      if (token && role) {
+        authLink.textContent = 'Dashboard';
+        authLink.href = role === 'admin' ? 'admin-dashboard.html' :
+                        role === 'instructor' ? 'instructor-dashboard.html' :
+                        'student-dashboard.html';
+      } else {
+        authLink.textContent = 'Login';
+        authLink.href = 'auth.html';
+      }
+    }
+
+    async function loadAllClasses() {
+      try {
+        const res = await fetch('/api/classes');
+        allClasses = await res.json();
+        renderClasses(allClasses);
+      } catch (err) {
+        console.error('Classes error:', err);
+        document.getElementById('classesGrid').innerHTML = '<p style="color:red; text-align:center;">Error loading classes</p>';
+      }
+    }
+
+    function renderClasses(classes) {
+      const container = document.getElementById('classesGrid');
+      container.innerHTML = '';
+      classes.forEach(cls => {
+        const imgSrc = cls.image_url || DEFAULT_IMAGES[cls.type] || 'https://via.placeholder.com/400x250?text=Class';
+        container.innerHTML += `
+          <div class="class-card">
+            <img src="${imgSrc}" alt="${cls.type}">
+            <span class="type-badge">${cls.type}</span>
+            <h3>${cls.type} (${cls.mode})</h3>
+            <p>Date: ${cls.date} | Time: ${cls.time.slice(0,5)}</p>
+            <p>Duration: ${cls.duration} min | Fee: $${cls.fee}</p>
+            <p>Spots: ${cls.max_seats - (cls.booked || 0)}/${cls.max_seats}</p>
+            <button class="btn-book-now" onclick="bookClass(${cls.id})">Book Now</button>
+          </div>
+        `;
+      });
+      document.getElementById('classCount').textContent = `Showing ${classes.length} classes`;
+    }
+
+    function filterClasses() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const type = document.getElementById('typeFilter').value;
+
+      const filtered = allClasses.filter(cls => {
+        const matchesSearch = cls.type.toLowerCase().includes(search) || 
+                              cls.mode.toLowerCase().includes(search) || 
+                              (cls.date && cls.date.includes(search));
+        const matchesType = !type || cls.type === type;
+        return matchesSearch && matchesType;
+      });
+
+      renderClasses(filtered);
+    }
+
+    function clearFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('typeFilter').value = '';
+      renderClasses(allClasses);
+    }
+
+    function bookClass(classId) {
+      if (localStorage.getItem('token')) {
+        fetch('/api/bookings/book', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          },
+          body: JSON.stringify({ class_id: classId })
+        })
+        .then(res => res.json())
+        .then(data => {
+          alert(data.msg || 'Class booked successfully!');
+        })
+        .catch(err => alert('Error booking: ' + err.message));
+      } else {
+        localStorage.setItem('pendingBookingClassId', classId);
+        window.location.href = 'auth.html';
+      }
+    }
+  </script>
+</body>
+</html>
