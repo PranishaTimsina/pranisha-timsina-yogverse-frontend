@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,9 +13,11 @@
       color: inherit;
       cursor: pointer;
     }
+
     .logo-link:hover {
       opacity: 0.9;
     }
+
     .logo {
       font-size: 1.8rem;
       font-weight: bold;
@@ -37,12 +40,14 @@
       transition: all 0.3s ease;
       box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4);
     }
+
     .btn-book-now:hover {
       transform: translateY(-3px);
       box-shadow: 0 12px 30px rgba(142, 68, 173, 0.6);
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="container header-flex">
@@ -108,7 +113,7 @@
         </div>
       </div>
       <div class="copyright">
-        © 2026 YOGVERSE. All rights reserved. Designed with ❤️ for your wellness journey.
+        &copy; 2026 YOGVERSE. All rights reserved.
       </div>
     </div>
   </footer>
@@ -138,8 +143,8 @@
       if (token && role) {
         authLink.textContent = 'Dashboard';
         authLink.href = role === 'admin' ? 'admin-dashboard.html' :
-                        role === 'instructor' ? 'instructor-dashboard.html' :
-                        'student-dashboard.html';
+          role === 'instructor' ? 'instructor-dashboard.html' :
+            'student-dashboard.html';
       } else {
         authLink.textContent = 'Login';
         authLink.href = 'auth.html';
@@ -160,21 +165,44 @@
     function renderClasses(classes) {
       const container = document.getElementById('classesGrid');
       container.innerHTML = '';
-      classes.forEach(cls => {
+
+      const now = new Date();
+
+      // Filter out expired classes
+      const upcomingClasses = classes.filter(cls => {
+        if (!cls.date || !cls.time) return true; // keep if no date/time
+
+        const dateStr = cls.date.split('T')[0];
+        const timeStr = cls.time.slice(0, 5);
+        const classDateObj = new Date(`${dateStr}T${timeStr}:00`);
+
+        return isNaN(classDateObj.getTime()) || classDateObj >= now;
+      });
+
+      // Sort remaining classes by newest first 
+      upcomingClasses.sort((a, b) => new Date(b.created_at || b.id) - new Date(a.created_at || a.id));
+
+      upcomingClasses.forEach(cls => {
         const imgSrc = cls.image_url || DEFAULT_IMAGES[cls.type] || 'https://via.placeholder.com/400x250?text=Class';
+
+        const displayDate = cls.date ? cls.date.split('T')[0] : 'N/A';
+        const displayTime = cls.time ? cls.time.slice(0, 5) : 'N/A';
+
         container.innerHTML += `
           <div class="class-card">
-            <img src="${imgSrc}" alt="${cls.type}">
+            <img src="${imgSrc}" alt="${cls.type}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px 8px 0 0;">
             <span class="type-badge">${cls.type}</span>
-            <h3>${cls.type} (${cls.mode})</h3>
-            <p>Date: ${cls.date} | Time: ${cls.time.slice(0,5)}</p>
-            <p>Duration: ${cls.duration} min | Fee: $${cls.fee}</p>
-            <p>Spots: ${cls.max_seats - (cls.booked || 0)}/${cls.max_seats}</p>
-            <button class="btn-book-now" onclick="bookClass(${cls.id})">Book Now</button>
+            <div style="padding: 1.5rem;">
+              <h3 style="margin-bottom: 0.5rem;">${cls.type} (${cls.mode})</h3>
+              <p style="color: #d7bdf5; font-size: 0.95rem; margin-bottom: 0.4rem;"><i class="far fa-calendar-alt"></i> ${displayDate} | <i class="far fa-clock"></i> ${displayTime}</p>
+              <p style="font-size: 0.95rem; margin-bottom: 0.4rem;">Duration: ${cls.duration} min | Fee: NPR ${cls.fee}</p>
+              <p style="font-size: 0.95rem; margin-bottom: 1rem;">Spots: ${cls.max_seats - (cls.booked || 0)}/${cls.max_seats}</p>
+              <button class="btn-book-now" onclick="bookClass(${cls.id})">Book Now</button>
+            </div>
           </div>
         `;
       });
-      document.getElementById('classCount').textContent = `Showing ${classes.length} classes`;
+      document.getElementById('classCount').textContent = `Showing ${upcomingClasses.length} upcoming classes`;
     }
 
     function filterClasses() {
@@ -182,9 +210,9 @@
       const type = document.getElementById('typeFilter').value;
 
       const filtered = allClasses.filter(cls => {
-        const matchesSearch = cls.type.toLowerCase().includes(search) || 
-                              cls.mode.toLowerCase().includes(search) || 
-                              (cls.date && cls.date.includes(search));
+        const matchesSearch = cls.type.toLowerCase().includes(search) ||
+          cls.mode.toLowerCase().includes(search) ||
+          (cls.date && cls.date.includes(search));
         const matchesType = !type || cls.type === type;
         return matchesSearch && matchesType;
       });
@@ -208,11 +236,11 @@
           },
           body: JSON.stringify({ class_id: classId })
         })
-        .then(res => res.json())
-        .then(data => {
-          alert(data.msg || 'Class booked successfully!');
-        })
-        .catch(err => alert('Error booking: ' + err.message));
+          .then(res => res.json())
+          .then(data => {
+            alert(data.msg || 'Class booked successfully!');
+          })
+          .catch(err => alert('Error booking: ' + err.message));
       } else {
         localStorage.setItem('pendingBookingClassId', classId);
         window.location.href = 'auth.html';
@@ -220,4 +248,5 @@
     }
   </script>
 </body>
+
 </html>

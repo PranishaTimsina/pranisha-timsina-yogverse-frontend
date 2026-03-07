@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,10 +18,12 @@
       max-width: 380px;
       margin: 0 auto;
     }
+
     .testimonial-card:hover {
       transform: translateY(-8px);
       box-shadow: 0 12px 30px rgba(138, 43, 226, 0.3);
     }
+
     .avatar {
       width: 70px;
       height: 70px;
@@ -34,6 +37,7 @@
       justify-content: center;
       margin: 0 auto 1rem;
     }
+
     .rating {
       color: #f1c40f;
       font-size: 1.4rem;
@@ -47,27 +51,295 @@
       padding: 3rem 0;
       font-size: 1.1rem;
     }
-    .testimonial-loading { color: #d7bdf5; }
-    .testimonial-empty { color: #9575cd; }
-    .testimonial-error { color: #ff7675; }
+
+    .testimonial-loading {
+      color: #d7bdf5;
+    }
+
+    .testimonial-empty {
+      color: #9575cd;
+    }
+
+    .testimonial-error {
+      color: #ff7675;
+    }
+
+    /* ── Featured Classes overrides ── */
+    .featured-classes {
+      padding: 60px 0;
+    }
+
+    .featured-classes h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      color: #d7bdf5;
+      letter-spacing: 0.5px;
+    }
+
+    /* dynamic grid — set via JS for 1-3 cards */
+    #featuredClassesGrid {
+      gap: 1.2rem;
+    }
+
+    /* ── Slider (4+ cards) ── */
+    .fc-slider-wrap {
+      position: relative;
+    }
+
+    .fc-slider {
+      display: flex;
+      gap: 1.2rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+    }
+
+    .fc-slider::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .fc-slider::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 2px;
+    }
+
+    .fc-slider::-webkit-scrollbar-thumb {
+      background: #8e44ad;
+      border-radius: 2px;
+    }
+
+    .fc-slider .fc-card {
+      flex: 0 0 300px;
+      scroll-snap-align: start;
+    }
+
+    .fc-slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, #8e44ad, #ab47bc);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .fc-slider-btn:hover {
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .fc-slider-btn.prev {
+      left: -18px;
+    }
+
+    .fc-slider-btn.next {
+      right: -18px;
+    }
+
+    .fc-slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .fc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(155, 89, 182, 0.35);
+      transition: background 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+
+    .fc-dot.active {
+      background: #9b59b6;
+      transform: scale(1.3);
+    }
+
+    .fc-card {
+      background: rgba(25, 8, 55, 0.82);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(155, 89, 182, 0.3);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fc-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(138, 43, 226, 0.35);
+      border-color: #9b59b6;
+    }
+
+    .fc-card__img-wrap {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .fc-card__img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .fc-card:hover .fc-card__img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .fc-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #8e44ad, #ab47bc);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .fc-card__body {
+      padding: 1rem 1.1rem 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .fc-card__title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+
+    .fc-card__meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #c9a8f0;
+    }
+
+    .fc-card__meta i {
+      font-size: 0.78rem;
+      color: #ab47bc;
+    }
+
+    .fc-card__row {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: #d7bdf5;
+      margin-top: 2px;
+    }
+
+    .fc-card__row span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .fc-card__row span i {
+      color: #9b59b6;
+      font-size: 0.76rem;
+    }
+
+    .fc-card__spots {
+      font-size: 0.78rem;
+      color: #b39ddb;
+    }
 
     .btn-book-now {
-      background: linear-gradient(135deg, #8e44ad, #9b59b6);
+      background: linear-gradient(135deg, #8e44ad, #ab47bc);
       color: white;
       border: none;
-      padding: 14px 28px;
-      font-size: 1.1rem;
-      font-weight: 600;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
       border-radius: 50px;
       cursor: pointer;
       width: 100%;
-      margin-top: 16px;
+      margin-top: auto;
+      padding-top: 10px;
       transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4);
+      box-shadow: 0 4px 14px rgba(142, 68, 173, 0.4);
     }
+
     .btn-book-now:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(142, 68, 173, 0.6);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(142, 68, 173, 0.6);
+    }
+
+    /* ── CTA Sign Up Now button ── */
+    .btn-cta-signup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 44px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #fff;
+      background: #2980b9;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 28px rgba(41, 128, 185, 0.6), 0 0 0 0 rgba(100, 180, 255, 0);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-cta-signup::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-cta-signup:hover::before {
+      left: 130%;
+    }
+
+    .btn-cta-signup:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 14px 40px rgba(41, 128, 185, 0.75), 0 0 30px rgba(100, 180, 255, 0.35);
+    }
+
+    .btn-cta-signup:active {
+      transform: translateY(-1px) scale(1.01);
+    }
+
+    .btn-cta-signup i {
+      font-size: 1.05rem;
     }
 
     .logo-link {
@@ -75,9 +347,11 @@
       color: inherit;
       cursor: pointer;
     }
+
     .logo-link:hover {
       opacity: 0.9;
     }
+
     .logo {
       font-size: 1.8rem;
       font-weight: bold;
@@ -91,12 +365,14 @@
       background: rgba(20, 5, 50, 0.8);
       text-align: center;
     }
+
     .why-choose h2 {
       font-size: 2.8rem;
       margin-bottom: 3rem;
       color: white;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
+
     .why-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -105,6 +381,7 @@
       margin: 0 auto;
       padding: 0 1rem;
     }
+
     .why-card {
       background: rgba(30, 10, 60, 0.7);
       border-radius: 16px;
@@ -113,21 +390,25 @@
       transition: all 0.35s ease;
       backdrop-filter: blur(8px);
     }
+
     .why-card:hover {
       transform: translateY(-12px);
       box-shadow: 0 20px 50px rgba(138, 43, 226, 0.35);
       border-color: #9b59b6;
     }
+
     .why-icon {
       font-size: 3.5rem;
       margin-bottom: 1.2rem;
       color: #9b59b6;
     }
+
     .why-card h3 {
       font-size: 1.6rem;
       margin-bottom: 1rem;
       color: white;
     }
+
     .why-card p {
       color: #ddd;
       line-height: 1.6;
@@ -135,6 +416,7 @@
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="container header-flex">
@@ -214,7 +496,9 @@
     <div class="container">
       <h2>Start Your Wellness Journey Today</h2>
       <p>Join hundreds of students finding peace and strength with YOGVERSE.</p>
-      <button class="btn-primary large" onclick="window.location.href='auth.html'">Sign Up Now</button>
+      <button class="btn-cta-signup" onclick="window.location.href='auth.html'">
+        <i class="fas fa-bolt"></i> Sign Up Now
+      </button>
     </div>
   </section>
 
@@ -242,7 +526,7 @@
         </div>
       </div>
       <div class="copyright">
-        © 2026 YOGVERSE. All rights reserved. Designed with ❤️ for your wellness journey.
+        &copy; 2026 YOGVERSE. All rights reserved.
       </div>
     </div>
   </footer>
@@ -269,8 +553,8 @@
       if (token && role) {
         authLink.textContent = 'Dashboard';
         authLink.href = role === 'admin' ? 'admin-dashboard.html' :
-                        role === 'instructor' ? 'instructor-dashboard.html' :
-                        'student-dashboard.html';
+          role === 'instructor' ? 'instructor-dashboard.html' :
+            'student-dashboard.html';
       } else {
         authLink.textContent = 'Login';
         authLink.href = 'auth.html';
@@ -281,7 +565,20 @@
       try {
         const res = await fetch('/api/classes');
         const classes = await res.json();
-        const featured = classes.filter(cls => cls.featured === true).slice(0, 3);
+        const now = new Date();
+
+        const featured = classes.filter(cls => {
+          if (!cls.is_featured) return false;
+
+          if (cls.date && cls.time) {
+            const timePart = cls.time.length <= 5 ? cls.time + ":00" : cls.time;
+            const classDateObj = new Date(`${cls.date.split('T')[0]}T${timePart}`);
+            if (!isNaN(classDateObj) && classDateObj < now) {
+              return false; // exclude past featured classes
+            }
+          }
+          return true;
+        });
 
         const container = document.getElementById('featuredClassesGrid');
         container.innerHTML = '';
@@ -291,19 +588,91 @@
           return;
         }
 
-        featured.forEach(cls => {
+        // Build card HTML
+        function makeCard(cls) {
           const imgSrc = cls.image_url || DEFAULT_IMAGES[cls.type] || 'https://via.placeholder.com/400x250?text=Class';
-          container.innerHTML += `
-            <div class="class-card">
-              <img src="${imgSrc}" alt="${cls.type}">
-              <span class="type-badge">${cls.type}</span>
-              <h3>${cls.type} Session</h3>
-              <p>Instructor - ${cls.duration} min</p>
-              <p>$${cls.fee} | ${cls.max_seats - (cls.booked || 0)}/${cls.max_seats} spots</p>
-              <button class="btn-book-now" onclick="bookClass(${cls.id})">Book Now</button>
-            </div>
-          `;
-        });
+          const displayDate = cls.date ? cls.date.split('T')[0].replace(/-/g, ' / ') : 'N/A';
+          const displayTime = cls.time ? cls.time.slice(0, 5) : 'N/A';
+          const spotsLeft = cls.max_seats - (cls.booked || 0);
+          const spotsColor = spotsLeft <= 3 ? '#ff7675' : spotsLeft <= 8 ? '#fdcb6e' : '#55efc4';
+          return `
+            <div class="fc-card">
+              <div class="fc-card__img-wrap">
+                <img src="${imgSrc}" alt="${cls.type} class image" loading="lazy">
+                <span class="fc-badge">${cls.type}</span>
+              </div>
+              <div class="fc-card__body">
+                <h3 class="fc-card__title">${cls.type} Session</h3>
+                <div class="fc-card__meta">
+                  <i class="far fa-calendar-alt"></i> ${displayDate}
+                  &nbsp;·&nbsp;
+                  <i class="far fa-clock"></i> ${displayTime}
+                </div>
+                <div class="fc-card__row">
+                  <span><i class="fas fa-hourglass-half"></i> ${cls.duration} min</span>
+                  <span><i class="fas fa-tag"></i> NPR ${parseFloat(cls.fee).toFixed(0)}</span>
+                </div>
+                <div class="fc-card__spots" style="color:${spotsColor};">
+                  <i class="fas fa-users" style="font-size:0.75rem;"></i>
+                  ${spotsLeft} spot${spotsLeft !== 1 ? 's' : ''} left
+                </div>
+                <button class="btn-book-now" onclick="bookClass(${cls.id})">
+                  <i class="fas fa-bolt"></i> Book Now
+                </button>
+              </div>
+            </div>`;
+        }
+
+        if (featured.length <= 3) {
+          // Grid: exact columns for 1, 2, or 3 cards — cards capped at 320px wide
+          container.style.display = 'grid';
+          container.style.gridTemplateColumns = `repeat(${featured.length}, minmax(0, 320px))`;
+          container.style.justifyContent = 'center';
+          featured.forEach(cls => { container.innerHTML += makeCard(cls); });
+        } else {
+          // Slider for 4+ cards
+          container.style.display = 'block';
+          const wrap = document.createElement('div');
+          wrap.className = 'fc-slider-wrap';
+
+          const track = document.createElement('div');
+          track.className = 'fc-slider';
+          track.id = 'fcTrack';
+          featured.forEach(cls => { track.innerHTML += makeCard(cls); });
+
+          const btnPrev = document.createElement('button');
+          btnPrev.className = 'fc-slider-btn prev';
+          btnPrev.innerHTML = '<i class="fas fa-chevron-left"></i>';
+
+          const btnNext = document.createElement('button');
+          btnNext.className = 'fc-slider-btn next';
+          btnNext.innerHTML = '<i class="fas fa-chevron-right"></i>';
+
+          const dots = document.createElement('div');
+          dots.className = 'fc-slider-dots';
+          featured.forEach((_, i) => {
+            const d = document.createElement('span');
+            d.className = 'fc-dot' + (i === 0 ? ' active' : '');
+            d.onclick = () => goTo(i);
+            dots.appendChild(d);
+          });
+
+          wrap.appendChild(btnPrev);
+          wrap.appendChild(track);
+          wrap.appendChild(btnNext);
+          container.appendChild(wrap);
+          container.appendChild(dots);
+
+          let current = 0;
+          const cardW = 300 + 18; // card flex-basis + gap
+          function goTo(idx) {
+            current = Math.max(0, Math.min(idx, featured.length - 1));
+            track.scrollTo({ left: current * cardW, behavior: 'smooth' });
+            document.querySelectorAll('.fc-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+          }
+          btnPrev.onclick = () => goTo(current - 1);
+          btnNext.onclick = () => goTo(current + 1);
+        }
       } catch (err) {
         console.error('Featured classes error:', err);
         document.getElementById('featuredClassesGrid').innerHTML = '<p style="text-align:center; color:#ccc;">No featured classes available.</p>';
@@ -374,9 +743,9 @@
           },
           body: JSON.stringify({ class_id: classId })
         })
-        .then(res => res.json())
-        .then(data => alert(data.msg || 'Class booked successfully!'))
-        .catch(err => alert('Error booking: ' + err.message));
+          .then(res => res.json())
+          .then(data => alert(data.msg || 'Class booked successfully!'))
+          .catch(err => alert('Error booking: ' + err.message));
       } else {
         localStorage.setItem('redirectAfterLogin', window.location.href);
         window.location.href = 'auth.html';
@@ -384,4 +753,5 @@
     }
   </script>
 </body>
+
 </html>

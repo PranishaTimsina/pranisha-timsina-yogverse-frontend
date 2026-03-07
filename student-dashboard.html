@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body class="dashboard-body">
   <div class="dashboard-wrapper">
     <aside class="sidebar">
@@ -84,10 +86,11 @@
     <div class="modal-content">
       <span class="close-modal" onclick="closeModal('feedbackModal')">×</span>
       <h2>Rate & Review</h2>
-      <form id="feedbackForm">
-        <div class="form-group">
+      <form id="feedbackForm" class="modal-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="form-group" style="grid-column: span 2;">
           <label>Your Rating</label>
-          <div class="rating-stars">
+          <div class="rating-stars"
+            style="font-size: 2rem; color: #f1c40f; display: flex; gap: 10px; cursor: pointer; justify-content: center; margin-bottom: 1rem;">
             <i class="far fa-star" data-value="1"></i>
             <i class="far fa-star" data-value="2"></i>
             <i class="far fa-star" data-value="3"></i>
@@ -96,11 +99,15 @@
           </div>
           <input type="hidden" id="rating" required>
         </div>
-        <div class="form-group">
+        <div class="form-group" style="grid-column: span 2;">
           <label>Your Comment</label>
-          <textarea id="comment" rows="5" placeholder="Tell us about your experience..." required></textarea>
+          <textarea id="comment" rows="4" placeholder="Tell us about your experience..." required
+            style="resize: vertical; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: white; padding: 12px; font-family: inherit; font-size: 1rem; width: 100%; box-sizing: border-box;"></textarea>
         </div>
-        <button type="submit" class="btn-submit-feedback">Submit Feedback</button>
+        <div class="form-actions">
+          <button type="submit" class="big-btn save-btn">Submit Feedback</button>
+          <button type="button" class="big-btn cancel-btn" onclick="closeModal('feedbackModal')">Cancel</button>
+        </div>
       </form>
     </div>
   </div>
@@ -108,4 +115,5 @@
   <script src="js/main.js"></script>
   <script src="js/student.js"></script>
 </body>
+
 </html>

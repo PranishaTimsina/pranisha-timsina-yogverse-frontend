@@ -1,34 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chat - YOGVERSE</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
   <style>
-    .chat-body { background: linear-gradient(135deg, #4a148c, #7b1fa2); min-height: 100vh; color: white; }
-    .chat-container { display: flex; height: calc(100vh - 80px); margin-top: 80px; }
-    .chat-sidebar { width: 320px; background: rgba(30,10,60,0.9); padding: 2rem 1.5rem; border-right: 1px solid rgba(155,89,182,0.4); overflow-y: auto; }
-    .chat-sidebar h2 { color: #d7bdf5; margin-bottom: 1.5rem; text-align: center; }
-    .user-item { padding: 1.2rem; background: rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 1rem; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 1rem; font-size: 1.1rem; }
-    .user-item:hover, .user-item.active { background: #9b59b6; color: white; }
-    .user-item i { font-size: 1.4rem; color: #d7bdf5; }
-    .chat-main { flex: 1; display: flex; flex-direction: column; }
-    .chat-header { padding: 1.5rem; background: rgba(30,10,60,0.8); border-bottom: 1px solid rgba(155,89,182,0.3); }
-    .chat-header h3 { margin: 0; color: #d7bdf5; font-size: 1.5rem; }
-    .chat-messages { flex: 1; padding: 2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.2rem; background: rgba(0,0,0,0.2); }
-    .message { max-width: 70%; padding: 1.2rem 1.8rem; border-radius: 20px; line-height: 1.5; }
-    .message.sent { background: #9b59b6; color: white; align-self: flex-end; border-bottom-right-radius: 6px; }
-    .message.received { background: rgba(255,255,255,0.15); color: white; align-self: flex-start; border-bottom-left-radius: 6px; }
-    .chat-input { display: flex; padding: 1.5rem; background: rgba(30,10,60,0.9); border-top: 1px solid rgba(155,89,182,0.3); }
-    .chat-input input { flex: 1; padding: 1.2rem 1.8rem; border-radius: 50px 0 0 50px; border: none; background: rgba(255,255,255,0.12); color: white; font-size: 1.1rem; }
-    .chat-input button { padding: 1.2rem 2.5rem; background: #9b59b6; color: white; border: none; border-radius: 0 50px 50px 0; cursor: pointer; transition: background 0.3s; }
-    .chat-input button:hover { background: #8e44ad; }
-    .error-message { color: #ff7675; text-align: center; padding: 1rem; }
+    .chat-body {
+      background: linear-gradient(135deg, #4a148c, #7b1fa2);
+      min-height: 100vh;
+      color: white;
+    }
+
+    .chat-container {
+      display: flex;
+      height: calc(100vh - 80px);
+      margin-top: 80px;
+    }
+
+    .chat-sidebar {
+      width: 320px;
+      background: rgba(30, 10, 60, 0.9);
+      padding: 2rem 1.5rem;
+      border-right: 1px solid rgba(155, 89, 182, 0.4);
+      overflow-y: auto;
+    }
+
+    .chat-sidebar h2 {
+      color: #d7bdf5;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .user-item {
+      padding: 1.2rem;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .user-item:hover,
+    .user-item.active {
+      background: #9b59b6;
+      color: white;
+    }
+
+    .user-item i {
+      font-size: 1.4rem;
+      color: #d7bdf5;
+    }
+
+    .chat-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      padding: 1.5rem;
+      background: rgba(30, 10, 60, 0.8);
+      border-bottom: 1px solid rgba(155, 89, 182, 0.3);
+    }
+
+    .chat-header h3 {
+      margin: 0;
+      color: #d7bdf5;
+      font-size: 1.5rem;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 1.2rem 1.8rem;
+      border-radius: 20px;
+      line-height: 1.5;
+    }
+
+    .message.sent {
+      background: #9b59b6;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 6px;
+    }
+
+    .message.received {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      align-self: flex-start;
+      border-bottom-left-radius: 6px;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 1.5rem;
+      background: rgba(30, 10, 60, 0.9);
+      border-top: 1px solid rgba(155, 89, 182, 0.3);
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 1.2rem 1.8rem;
+      border-radius: 50px 0 0 50px;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .chat-input button {
+      padding: 1.2rem 2.5rem;
+      background: #9b59b6;
+      color: white;
+      border: none;
+      border-radius: 0 50px 50px 0;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .chat-input button:hover {
+      background: #8e44ad;
+    }
+
+    .error-message {
+      color: #ff7675;
+      text-align: center;
+      padding: 1rem;
+    }
   </style>
 </head>
+
 <body class="chat-body">
   <header>
     <div class="container header-flex">
@@ -36,7 +156,7 @@
         <span class="emoji">🧘‍♀️</span> YOGVERSE
       </div>
       <nav>
-        <a href="auth.html">Back to Dashboard</a>
+        <a href="#" onclick="goToDashboard()">Back to Dashboard</a>
         <a href="#" onclick="logout()">Logout</a>
       </nav>
     </div>
@@ -62,6 +182,13 @@
   </div>
 
   <script>
+    function goToDashboard() {
+      const role = localStorage.getItem('role');
+      if (role === 'admin') window.location.href = 'admin-dashboard.html';
+      else if (role === 'instructor') window.location.href = 'instructor-dashboard.html';
+      else window.location.href = 'student-dashboard.html';
+    }
+
     const socket = io('http://localhost:3000');
     let currentReceiverId = null;
     const userId = localStorage.getItem('userId');
@@ -167,4 +294,5 @@
     loadUsers();
   </script>
 </body>
+
 </html>

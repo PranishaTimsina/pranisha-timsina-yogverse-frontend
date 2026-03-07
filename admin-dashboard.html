@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body class="dashboard-body">
   <div class="dashboard-wrapper">
     <aside class="sidebar">
@@ -38,21 +40,52 @@
       <section id="overview" class="dashboard-section active">
         <h1>Welcome, Admin</h1>
         <p>Manage users, classes, bookings, and more.</p>
-        <div class="quick-stats">
-          <div class="stat-card big-stat">
-            <i class="fas fa-users stat-icon"></i>
-            <h3>Total Users</h3>
-            <p id="totalUsers" class="big-number">Loading...</p>
+        <div class="classes-grid classes-grid-medium" style="margin-top: 2rem;">
+          <div class="class-card"
+            style="padding: 2rem; background: linear-gradient(135deg, rgba(155,89,182,0.2), rgba(74,20,140,0.3)); border-left: 4px solid #9b59b6;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <h3 style="color: #d7bdf5; font-size: 1.1rem; font-weight: 500; margin-bottom: 0.5rem;">Total Users</h3>
+                <p id="totalUsers" style="font-size: 3rem; font-weight: bold; color: white; line-height: 1;">--</p>
+              </div>
+              <div style="background: rgba(155,89,182,0.2); padding: 1rem; border-radius: 12px;">
+                <i class="fas fa-users" style="font-size: 2rem; color: #d7bdf5;"></i>
+              </div>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #a5b1c2;"><i class="fas fa-arrow-up"
+                style="color: #2ecc71;"></i> Active across platform</p>
           </div>
-          <div class="stat-card big-stat">
-            <i class="fas fa-chalkboard-teacher stat-icon"></i>
-            <h3>Active Classes</h3>
-            <p id="activeClasses" class="big-number">Loading...</p>
+
+          <div class="class-card"
+            style="padding: 2rem; background: linear-gradient(135deg, rgba(52,152,219,0.2), rgba(41,128,185,0.3)); border-left: 4px solid #3498db;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <h3 style="color: #aed6f1; font-size: 1.1rem; font-weight: 500; margin-bottom: 0.5rem;">Active Classes
+                </h3>
+                <p id="activeClasses" style="font-size: 3rem; font-weight: bold; color: white; line-height: 1;">--</p>
+              </div>
+              <div style="background: rgba(52,152,219,0.2); padding: 1rem; border-radius: 12px;">
+                <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: #aed6f1;"></i>
+              </div>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #a5b1c2;"><i class="fas fa-calendar-check"
+                style="color: #3498db;"></i> Scheduled sessions</p>
           </div>
-          <div class="stat-card big-stat">
-            <i class="fas fa-calendar-check stat-icon"></i>
-            <h3>Total Bookings</h3>
-            <p id="totalBookings" class="big-number">Loading...</p>
+
+          <div class="class-card"
+            style="padding: 2rem; background: linear-gradient(135deg, rgba(46,204,113,0.2), rgba(39,174,96,0.3)); border-left: 4px solid #2ecc71;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <h3 style="color: #abebc6; font-size: 1.1rem; font-weight: 500; margin-bottom: 0.5rem;">Total Bookings
+                </h3>
+                <p id="totalBookings" style="font-size: 3rem; font-weight: bold; color: white; line-height: 1;">--</p>
+              </div>
+              <div style="background: rgba(46,204,113,0.2); padding: 1rem; border-radius: 12px;">
+                <i class="fas fa-ticket-alt" style="font-size: 2rem; color: #abebc6;"></i>
+              </div>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #a5b1c2;"><i class="fas fa-chart-line"
+                style="color: #2ecc71;"></i> User reservations</p>
           </div>
         </div>
       </section>
@@ -91,63 +124,69 @@
       <span class="close-modal" onclick="closeModal('create-class-modal')">×</span>
       <h2>Create New Class</h2>
       <form id="create-class-form" class="modal-form">
-        <div class="form-group">
-          <label for="class-type">Type *</label>
-          <select id="class-type" required>
-            <option value="">Select Type</option>
-            <option value="Yoga">Yoga</option>
-            <option value="Reiki">Reiki</option>
-            <option value="Meditation">Meditation</option>
-          </select>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="class-type">Type *</label>
+            <select id="class-type" required>
+              <option value="">Select Type</option>
+              <option value="Yoga">Yoga</option>
+              <option value="Reiki">Reiki</option>
+              <option value="Meditation">Meditation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="class-mode">Mode *</label>
+            <select id="class-mode" required>
+              <option value="">Select Mode</option>
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+            </select>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="class-mode">Mode *</label>
-          <select id="class-mode" required>
-            <option value="">Select Mode</option>
-            <option value="Online">Online</option>
-            <option value="Offline">Offline</option>
-          </select>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="class-date">Date *</label>
+            <input type="date" id="class-date" required>
+          </div>
+          <div class="form-group">
+            <label for="class-time">Time *</label>
+            <input type="time" id="class-time" required>
+          </div>
         </div>
 
-        <div class="form-group half">
-          <label for="class-date">Date *</label>
-          <input type="date" id="class-date" required>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="class-duration">Duration (minutes) *</label>
+            <input type="number" id="class-duration" min="15" required placeholder="e.g., 60">
+          </div>
+          <div class="form-group">
+            <label for="class-max-seats">Max Seats *</label>
+            <input type="number" id="class-max-seats" min="1" required placeholder="e.g., 10">
+          </div>
         </div>
 
-        <div class="form-group half">
-          <label for="class-time">Time *</label>
-          <input type="time" id="class-time" required>
+        <div class="form-row" style="grid-template-columns: 1fr 2fr;">
+          <div class="form-group">
+            <label for="class-fee">Fee (NPR) *</label>
+            <input type="number" id="class-fee" step="0.01" required placeholder="e.g., 20.00">
+          </div>
+          <div class="form-group">
+            <label for="class-image-url">Image URL (optional)</label>
+            <input type="url" id="class-image-url" placeholder="https://example.com/image.jpg">
+          </div>
         </div>
 
-        <div class="form-group half">
-          <label for="class-duration">Duration (minutes) *</label>
-          <input type="number" id="class-duration" min="15" required placeholder="e.g., 60">
+        <div class="form-group full-width"
+          style="display: flex; flex-direction: row; align-items: center; gap: 10px; margin-top: 10px; margin-bottom: 20px;">
+          <input type="checkbox" id="class-featured" style="width: 20px; height: 20px; cursor: pointer;">
+          <label for="class-featured" style="margin: 0; cursor: pointer;">Mark as Featured Class</label>
         </div>
 
-        <div class="form-group half">
-          <label for="class-fee">Fee ($) *</label>
-          <input type="number" id="class-fee" step="0.01" required placeholder="e.g., 20.00">
-        </div>
-
-        <div class="form-group half">
-          <label for="class-max-seats">Max Seats *</label>
-          <input type="number" id="class-max-seats" min="1" required placeholder="e.g., 10">
-        </div>
-
-        <div class="form-group half">
-          <label for="class-video-link">Video Link (optional)</label>
-          <input type="url" id="class-video-link" placeholder="https://zoom.us/...">
-        </div>
-
-        <div class="form-group">
-          <label for="class-image-url">Image URL (optional)</label>
-          <input type="url" id="class-image-url" placeholder="https://example.com/image.jpg">
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="big-btn create-btn">Create Class</button>
-          <button type="button" class="big-btn cancel-btn" onclick="closeModal('create-class-modal')">Cancel</button>
+        <div class="form-actions" style="display: flex; gap: 1rem; justify-content: flex-start; margin-top: 1rem;">
+          <button type="submit" class="big-btn create-btn" style="margin: 0;">Create Class</button>
+          <button type="button" class="big-btn cancel-btn" style="margin: 0;"
+            onclick="closeModal('create-class-modal')">Cancel</button>
         </div>
       </form>
     </div>
@@ -160,61 +199,67 @@
       <form id="edit-class-form" class="modal-form">
         <input type="hidden" id="edit-class-id">
 
-        <div class="form-group">
-          <label for="edit-type">Type *</label>
-          <select id="edit-type" required>
-            <option value="Yoga">Yoga</option>
-            <option value="Reiki">Reiki</option>
-            <option value="Meditation">Meditation</option>
-          </select>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-type">Type *</label>
+            <select id="edit-type" required>
+              <option value="Yoga">Yoga</option>
+              <option value="Reiki">Reiki</option>
+              <option value="Meditation">Meditation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-mode">Mode *</label>
+            <select id="edit-mode" required>
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+            </select>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="edit-mode">Mode *</label>
-          <select id="edit-mode" required>
-            <option value="Online">Online</option>
-            <option value="Offline">Offline</option>
-          </select>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-date">Date *</label>
+            <input type="date" id="edit-date" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-time">Time *</label>
+            <input type="time" id="edit-time" required>
+          </div>
         </div>
 
-        <div class="form-group half">
-          <label for="edit-date">Date *</label>
-          <input type="date" id="edit-date" required>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-duration">Duration (minutes) *</label>
+            <input type="number" id="edit-duration" min="15" required placeholder="e.g., 60">
+          </div>
+          <div class="form-group">
+            <label for="edit-max-seats">Max Seats *</label>
+            <input type="number" id="edit-max-seats" min="1" required placeholder="e.g., 10">
+          </div>
         </div>
 
-        <div class="form-group half">
-          <label for="edit-time">Time *</label>
-          <input type="time" id="edit-time" required>
+        <div class="form-row" style="grid-template-columns: 1fr 2fr;">
+          <div class="form-group">
+            <label for="edit-fee">Fee (NPR) *</label>
+            <input type="number" id="edit-fee" step="0.01" required placeholder="e.g., 20.00">
+          </div>
+          <div class="form-group">
+            <label for="edit-image-url">Image URL (optional)</label>
+            <input type="url" id="edit-image-url" placeholder="https://example.com/image.jpg">
+          </div>
         </div>
 
-        <div class="form-group half">
-          <label for="edit-duration">Duration (minutes) *</label>
-          <input type="number" id="edit-duration" min="15" required placeholder="e.g., 60">
+        <div class="form-group full-width"
+          style="display: flex; flex-direction: row; align-items: center; gap: 10px; margin-top: 10px; margin-bottom: 20px;">
+          <input type="checkbox" id="edit-class-featured" style="width: 20px; height: 20px; cursor: pointer;">
+          <label for="edit-class-featured" style="margin: 0; cursor: pointer;">Mark as Featured Class</label>
         </div>
 
-        <div class="form-group half">
-          <label for="edit-fee">Fee ($) *</label>
-          <input type="number" id="edit-fee" step="0.01" required placeholder="e.g., 20.00">
-        </div>
-
-        <div class="form-group half">
-          <label for="edit-max-seats">Max Seats *</label>
-          <input type="number" id="edit-max-seats" min="1" required placeholder="e.g., 10">
-        </div>
-
-        <div class="form-group half">
-          <label for="edit-video-link">Video Link (optional)</label>
-          <input type="url" id="edit-video-link" placeholder="https://zoom.us/...">
-        </div>
-
-        <div class="form-group">
-          <label for="edit-image-url">Image URL (optional)</label>
-          <input type="url" id="edit-image-url" placeholder="https://example.com/image.jpg">
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="big-btn save-btn">Save Changes</button>
-          <button type="button" class="big-btn cancel-btn" onclick="closeModal('edit-class-modal')">Cancel</button>
+        <div class="form-actions" style="display: flex; gap: 1rem; justify-content: flex-start; margin-top: 1rem;">
+          <button type="submit" class="big-btn save-btn" style="margin: 0;">Save Changes</button>
+          <button type="button" class="big-btn cancel-btn" style="margin: 0;"
+            onclick="closeModal('edit-class-modal')">Cancel</button>
         </div>
       </form>
     </div>
@@ -243,6 +288,12 @@
         </div>
 
         <div class="form-group">
+          <label for="confirm-user-password">Confirm Password * <small>(leave blank if password is
+              blank)</small></label>
+          <input type="password" id="confirm-user-password" placeholder="Confirm password">
+        </div>
+
+        <div class="form-group">
           <label for="user-role">Role *</label>
           <select id="user-role" required>
             <option value="student">Student</option>
@@ -262,4 +313,5 @@
   <script src="js/main.js"></script>
   <script src="js/admin.js"></script>
 </body>
+
 </html>
