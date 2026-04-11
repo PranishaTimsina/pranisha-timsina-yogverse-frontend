@@ -21,7 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             document.querySelectorAll('.dashboard-section').forEach(sec => sec.classList.remove('active'));
             const sectionId = link.dataset.section;
-            if (sectionId) document.getElementById(sectionId).classList.add('active');
+            if (sectionId) {
+                document.getElementById(sectionId).classList.add('active');
+                if (sectionId === 'reports') {
+                    loadReports(); // Refresh chunks when opened
+                }
+            }
         });
     });
 
@@ -29,6 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
     loadClasses();
     loadUsers();
     loadBookings();
+    loadPendingInstructors();
+    loadReports();
 
     document.getElementById('create-class-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -113,6 +120,11 @@ document.addEventListener('DOMContentLoaded', () => {
             role: document.getElementById('user-role').value
         };
 
+        const statusGroup = document.getElementById('user-status-group');
+        if (statusGroup && statusGroup.style.display !== 'none') {
+            payload.status = document.getElementById('user-status').value;
+        }
+
         const password = document.getElementById('user-password').value.trim();
         const confirmPassword = document.getElementById('confirm-user-password').value.trim();
 
@@ -193,6 +205,8 @@ function showCreateUserModal() {
     document.getElementById('user-password').value = '';
     document.getElementById('confirm-user-password').value = '';
     document.getElementById('user-role').value = 'student';
+    const statusGroup = document.getElementById('user-status-group');
+    if (statusGroup) statusGroup.style.display = 'none';
     document.getElementById('user-modal').style.display = 'block';
 }
 
@@ -212,6 +226,29 @@ async function editUser(id) {
         document.getElementById('user-password').value = '';
         document.getElementById('confirm-user-password').value = '';
         document.getElementById('user-role').value = user.role || 'student';
+        
+        const statusGroup = document.getElementById('user-status-group');
+        if (statusGroup && user.role === 'instructor') {
+            statusGroup.style.display = 'block';
+            let displayStatus = user.status || 'active';
+            // Normalize DB status values to dropdown values (approved = active)
+            if (displayStatus === 'approved') displayStatus = 'active';
+            // Show pending/rejected options only for instructors
+            const pendingOpt = document.querySelector('#user-status option[value="pending"]');
+            const rejectedOpt = document.querySelector('#user-status option[value="rejected"]');
+            if (pendingOpt) pendingOpt.style.display = 'block';
+            if (rejectedOpt) rejectedOpt.style.display = 'block';
+            // Set value, fallback to active if option doesn't exist
+            const statusSelect = document.getElementById('user-status');
+            if ([...statusSelect.options].some(o => o.value === displayStatus)) {
+                statusSelect.value = displayStatus;
+            } else {
+                statusSelect.value = 'active';
+            }
+        } else if (statusGroup) {
+            statusGroup.style.display = 'none';
+        }
+
         document.getElementById('user-modal').style.display = 'block';
     } catch (err) {
         console.error(err);
@@ -393,20 +430,39 @@ async function loadUsers() {
             else if (user.role === 'instructor') roleBadgeHtml = '<span style="background: #3498db; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-left: 10px;">INSTRUCTOR</span>';
             else roleBadgeHtml = '<span style="background: #2ecc71; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-left: 10px;">STUDENT</span>';
 
+            let statusBadgeHtml = '';
+            if (user.role === 'instructor') {
+                if (user.status === 'pending') {
+                    statusBadgeHtml = '<span style="background: #e67e22; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-left: 10px;">PENDING</span>';
+                } else if (user.status === 'rejected') {
+                    statusBadgeHtml = '<span style="background: #e74c3c; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-left: 10px;">REJECTED</span>';
+                } else if (user.status === 'inactive') {
+                    statusBadgeHtml = '<span style="background: #95a5a6; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-left: 10px;">INACTIVE</span>';
+                } else if (user.status === 'approved' || user.status === 'active') {
+                    statusBadgeHtml = '<span style="background: #27ae60; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-left: 10px;">APPROVED</span>';
+                }
+            } else if (user.status === 'inactive') {
+                statusBadgeHtml = '<span style="background: #95a5a6; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-left: 10px;">INACTIVE</span>';
+            }
+
+
             card.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+        <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
           <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #9b59b6, #8e44ad); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; color: white; flex-shrink: 0;">
             ${initials}
           </div>
-          <div style="overflow: hidden;">
-            <h3 style="margin: 0; font-size: 1.2rem; display: flex; align-items: center;">
+          <div style="min-width: 0; flex: 1;">
+            <h3 style="margin: 0 0 0.4rem 0; font-size: 1.1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
               ${user.name || 'Anonymous User'}
-              ${roleBadgeHtml}
             </h3>
-            <p style="color: #d7bdf5; font-size: 0.9rem; margin: 0;"><i class="fas fa-envelope"></i> ${user.email}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 0.4rem;">
+              ${roleBadgeHtml.replace(' margin-left: 10px;', '')}
+              ${statusBadgeHtml.replace(' margin-left: 10px;', '')}
+            </div>
+            <p style="color: #d7bdf5; font-size: 0.85rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><i class="fas fa-envelope"></i> ${user.email}</p>
           </div>
         </div>
-        <div class="card-actions big-actions" style="margin-top: 1.5rem;">
+        <div class="card-actions big-actions" style="margin-top: 1rem;">
           <button class="big-btn edit-btn" onclick="editUser(${user.id})" style="background: rgba(52, 152, 219, 0.2); color: #3498db; border: 1px solid #3498db;">
             <i class="fas fa-edit"></i> Edit
           </button>
@@ -494,3 +550,217 @@ async function loadBookings() {
         console.error('Bookings error:', err);
     }
 }
+
+async function loadPendingInstructors() {
+    try {
+        const res = await fetch('/api/admin/pending-instructors', {
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
+        const pending = await res.json();
+        const container = document.getElementById('pendingContainer');
+        container.innerHTML = '';
+
+        if (pending.length === 0) {
+            container.innerHTML = '<p style="color: #a5b1c2;">No pending instructors found.</p>';
+            return;
+        }
+
+        pending.forEach(inst => {
+            const card = document.createElement('div');
+            card.className = 'class-card';
+            card.style.padding = '1.5rem';
+
+            const cvLink = inst.cv ? `<a href="/uploads/${inst.cv}" target="_blank" style="color: #3498db; text-decoration: none;"><i class="fas fa-file-pdf"></i> View CV</a>` : 'No CV uploaded';
+
+            card.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+          <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #f39c12, #e67e22); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; color: white; flex-shrink: 0;">
+            ${(inst.name || 'I').charAt(0).toUpperCase()}
+          </div>
+          <div style="overflow: hidden;">
+            <h3 style="margin: 0; font-size: 1.2rem; display: flex; align-items: center;">
+              ${inst.name || 'New Instructor'}
+              <span style="background: #e67e22; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-left: 10px;">PENDING</span>
+            </h3>
+            <p style="color: #d7bdf5; font-size: 0.9rem; margin: 0;"><i class="fas fa-envelope"></i> ${inst.email}</p>
+          </div>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+            ${cvLink}
+        </div>
+        <div class="card-actions big-actions">
+          <button class="big-btn" onclick="approveInstructor(${inst.id})" style="background: rgba(46, 204, 113, 0.2); color: #2ecc71; border: 1px solid #2ecc71;">
+            <i class="fas fa-check"></i> Approve
+          </button>
+          <button class="big-btn delete-btn" onclick="rejectInstructor(${inst.id})" style="background: rgba(231, 76, 60, 0.2); color: #e74c3c; border: 1px solid #e74c3c;">
+            <i class="fas fa-times"></i> Reject
+          </button>
+        </div>
+      `;
+            container.appendChild(card);
+        });
+    } catch (err) {
+        console.error('Pending instructors error:', err);
+    }
+}
+
+async function approveInstructor(id) {
+    if (!confirm('Are you sure you want to approve this instructor?')) return;
+    try {
+        const res = await fetch(`/api/admin/approve-instructor/${id}`, {
+            method: 'PUT',
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
+        if (res.ok) {
+            loadPendingInstructors();
+            loadUsers();
+        } else {
+            const err = await res.json();
+            alert(err.msg || 'Failed to approve instructor');
+        }
+    } catch (err) {
+        alert('Network error');
+    }
+}
+
+async function rejectInstructor(id) {
+    if (!confirm('Are you sure you want to reject this instructor?')) return;
+    try {
+        const res = await fetch(`/api/admin/reject-instructor/${id}`, {
+            method: 'PUT',
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
+        if (res.ok) {
+            loadPendingInstructors();
+        } else {
+            const err = await res.json();
+            alert(err.msg || 'Failed to reject instructor');
+        }
+    } catch (err) {
+        alert('Network error');
+    }
+}
+
+let reportsCharts = {};
+
+async function loadReports() {
+    try {
+        const res = await fetch('/api/admin/reports', {
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
+        const data = await res.json();
+        
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: 'white' } }
+            }
+        };
+
+        // 1. User Roles (Pie)
+        const roleColorMap = { 'admin': '#e74c3c', 'instructor': '#3498db', 'student': '#2ecc71' };
+        const roleLabels = [];
+        const roleData = [];
+        const roleColors = [];
+        data.usersByRole.forEach(r => {
+            const role = (r.role || 'unknown').toLowerCase();
+            roleLabels.push(role.toUpperCase());
+            roleData.push(parseInt(r.count));
+            roleColors.push(roleColorMap[role] || '#95a5a6');
+        });
+        renderChart('userRolesChart', 'pie', roleLabels, roleData, roleColors, 'Users', commonOptions);
+
+        // 2. Class Type Bookings (Bar)
+        const classColorMap = { 'yoga': '#9b59b6', 'reiki': '#f1c40f', 'meditation': '#1abc9c' };
+        const classLabels = [];
+        const classData = [];
+        const classColors = [];
+        data.bookingsByType.forEach(c => {
+            const type = (c.type || 'Unknown').toLowerCase();
+            classLabels.push(c.type || 'Unknown');
+            classData.push(parseInt(c.count));
+            classColors.push(classColorMap[type] || '#34495e');
+        });
+        renderChart('bookingsByTypeChart', 'bar', classLabels, classData, classColors, 'Total Bookings', {
+            ...commonOptions,
+            scales: {
+                y: { ticks: { color: 'white', stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.1)' } },
+                x: { ticks: { color: 'white' }, grid: { display: false } }
+            }
+        });
+
+        // 3. Trends (Line)
+        const trendLabels = data.bookingTrends.map(t => new Date(t.date).toLocaleDateString());
+        const trendData = data.bookingTrends.map(t => parseInt(t.count));
+        renderChart('bookingTrendsChart', 'line', trendLabels, trendData, '#2ecc71', 'Daily Bookings', {
+            ...commonOptions,
+            scales: {
+                y: { ticks: { color: 'white', stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.1)' }, beginAtZero: true },
+                x: { ticks: { color: 'white', maxRotation: 45, minRotation: 45 }, grid: { display: false } }
+            },
+            elements: {
+                line: { tension: 0.3, borderWidth: 3, borderColor: '#2ecc71', backgroundColor: 'rgba(46, 204, 113, 0.2)', fill: true },
+                point: { radius: 4, backgroundColor: '#fff', borderColor: '#2ecc71', borderWidth: 2 }
+            }
+        });
+
+        // 4. Payment Methods (Doughnut)
+        const paymentColorMap = { 'esewa': '#2ecc71', 'khalti': '#5c2d91', 'cash': '#f39c12', 'paypal': '#3498db', 'stripe': '#9b59b6', 'unknown': '#e74c3c' };
+        const fallbackColors = ['#1abc9c', '#e67e22', '#34495e', '#e84393', '#00cec9', '#fdcb6e'];
+        let fallbackIndex = 0;
+
+        const paymentLabels = [];
+        const paymentData = [];
+        const paymentColors = [];
+        data.bookingsByPayment.forEach(p => {
+            const method = (p.payment_method || 'unknown').toLowerCase();
+            paymentLabels.push(method.toUpperCase());
+            paymentData.push(parseInt(p.count));
+            
+            if (paymentColorMap[method]) {
+                paymentColors.push(paymentColorMap[method]);
+            } else {
+                paymentColors.push(fallbackColors[fallbackIndex % fallbackColors.length]);
+                fallbackIndex++;
+            }
+        });
+        renderChart('bookingsByPaymentChart', 'doughnut', paymentLabels, paymentData, paymentColors, 'Payments', commonOptions);
+
+    } catch (err) {
+        console.error('Reports error:', err);
+    }
+}
+
+function renderChart(canvasId, type, labels, data, colors, datasetLabel, options) {
+    const ctx = document.getElementById(canvasId);
+    if (!ctx) return;
+    
+    if (reportsCharts[canvasId]) {
+        reportsCharts[canvasId].destroy();
+    }
+
+    const config = {
+        type: type,
+        data: {
+            labels: labels,
+            datasets: [{
+                label: datasetLabel,
+                data: data,
+                backgroundColor: colors,
+                borderColor: type === 'line' ? colors : 'rgba(0,0,0,0.1)',
+                borderWidth: type === 'line' ? 3 : 1
+            }]
+        },
+        options: options
+    };
+
+    if (type === 'line') {
+        // Line chart specific settings
+        config.data.datasets[0].fill = true;
+        config.data.datasets[0].backgroundColor = 'rgba(46, 204, 113, 0.2)';
+        config.data.datasets[0].tension = 0.3;
+    }
+
+    reportsCharts[canvasId] = new Chart(ctx, config);
+}

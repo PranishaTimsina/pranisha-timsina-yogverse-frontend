@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - YOGVERSE</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .profile-form-section {
+            margin-bottom: 2rem;
+        }
+        .profile-form-section h3 {
+            margin-bottom: 1rem;
+            color: #d7bdf5;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <h2 class="sidebar-title">Menu</h2>
+            <nav class="sidebar-nav">
+                <a href="#" id="backToDashboardBtn" class="sidebar-link">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <a href="profile.html" class="sidebar-link active">
+                    <i class="fas fa-user"></i> My Profile
+                </a>
+                <div class="sidebar-spacer"></div>
+                <a href="#" onclick="logout()" class="sidebar-link logout">
+                    <i class="fas fa-power-off"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <img id="profileImage" src="" alt="Profile Image" class="profile-pic" style="display: none;">
+                    <div id="profileInitials" class="profile-pic">U</div>
+                    <div>
+                        <h1 id="displayName">Loading...</h1>
+                        <p id="displayEmail" style="color: #a5b1c2; margin-top: 5px;">...</p>
+                        <span id="displayRole" style="background: rgba(155, 89, 182, 0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; margin-top: 10px; display: inline-block;">ROLE</span>
+                    </div>
+                </div>
+
+                <div class="profile-form-section">
+                    <h3>Personal Information</h3>
+                    <form id="profileForm" class="dashboard-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone_number">Phone Number</label>
+                                <input type="text" id="phone_number" placeholder="e.g. +977 98********">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" placeholder="e.g. Kathmandu, Nepal">
+                        </div>
+                        <div class="form-group">
+                            <label for="photo">Update Profile Photo</label>
+                            <input type="file" id="photo" accept="image/*">
+                        </div>
+                        <button type="submit" class="big-btn save-btn" style="margin-top: 1rem;">Save Changes</button>
+                    </form>
+                </div>
+
+                <div class="profile-form-section">
+                    <h3>Change Password</h3>
+                    <form id="passwordForm" class="dashboard-form">
+                        <div class="form-group">
+                            <label for="oldPassword">Current Password</label>
+                            <input type="password" id="oldPassword" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmNewPassword">Confirm New Password</label>
+                                <input type="password" id="confirmNewPassword" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="big-btn save-btn" style="margin-top: 1rem; background: rgba(52, 152, 219, 0.2); color: #3498db; border-color: #3498db;">Update Password</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

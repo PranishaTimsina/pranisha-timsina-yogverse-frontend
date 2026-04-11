@@ -29,6 +29,9 @@
         <a href="chat.html" class="sidebar-link">
           <i class="fas fa-comments"></i> Chat
         </a>
+        <a href="profile.html" class="sidebar-link">
+          <i class="fas fa-user"></i> My Profile
+        </a>
         <div class="sidebar-spacer"></div>
         <a href="#" onclick="logout()" class="sidebar-link logout">
           <i class="fas fa-power-off"></i> Logout
@@ -97,7 +100,7 @@
           <div class="form-actions" style="display: flex; gap: 1rem; justify-content: flex-start; margin-top: 1rem;">
             <button type="submit" class="big-btn create-btn" style="margin: 0;">Create Class</button>
             <button type="button" class="big-btn cancel-btn" style="margin: 0;"
-              onclick="closeModal('create-class-modal')">Cancel</button>
+              onclick="document.getElementById('createClassForm').reset()">Cancel</button>
           </div>
         </form>
       </section>

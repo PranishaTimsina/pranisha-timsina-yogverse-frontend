@@ -24,6 +24,14 @@ document.addEventListener('DOMContentLoaded', () => {
     loadMyBookings();
     loadCompletedClassesForFeedback();
 
+    const pendingBooking = localStorage.getItem('pendingBookingClassId');
+    if (pendingBooking) {
+        localStorage.removeItem('pendingBookingClassId');
+        setTimeout(() => {
+            openPaymentModal(pendingBooking);
+        }, 300);
+    }
+
     document.getElementById('paymentForm').addEventListener('submit', async e => {
         e.preventDefault();
         const method = document.getElementById('paymentMethod').value;
@@ -42,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (currentAction === 'book') {
                     await apiFetch(urlToFetch, requestMethod, requestBody);
                     const bookings = await apiFetch('/api/bookings');
-                    const latestBooking = bookings.sort((a, b) => b.id - a.id).find(b => b.class_id === currentClassId && b.payment_status === 'pending');
+                    const latestBooking = bookings.sort((a, b) => b.id - a.id).find(b => Number(b.class_id) === Number(currentClassId) && b.payment_status === 'pending');
                     if (!latestBooking) throw new Error('Could not find created booking for eSewa');
                     bookingId = latestBooking.id;
                 }
@@ -121,8 +129,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function openPaymentModal(classId = null, bookingId = null) {
     currentAction = classId ? 'book' : 'pay';
-    currentClassId = classId;
-    currentBookingId = bookingId;
+    currentClassId = classId ? Number(classId) : null;
+    currentBookingId = bookingId ? Number(bookingId) : null;
     document.getElementById('paymentModal').style.display = 'flex';
 }
 

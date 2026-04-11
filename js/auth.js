@@ -10,6 +10,23 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const registerForm = document.getElementById('registerForm');
+    const roleSelect = document.getElementById('role');
+    const cvGroup = document.getElementById('cvGroup');
+    const cvInput = document.getElementById('cv');
+
+    if (roleSelect && cvGroup) {
+        roleSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'instructor') {
+                cvGroup.style.display = 'block';
+                cvInput.required = true;
+            } else {
+                cvGroup.style.display = 'none';
+                cvInput.required = false;
+                cvInput.value = ''; // clear any selected file
+            }
+        });
+    }
+
     if (registerForm) {
         const registerBtn = registerForm.querySelector('button[type="submit"]');
         registerBtn.dataset.originalText = registerBtn.innerHTML;
@@ -27,10 +44,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            const formData = new FormData();
+            formData.append('email', email);
+            formData.append('password', password);
+            formData.append('role', role);
+            formData.append('name', name);
+
+            if (role === 'instructor') {
+                const cvFile = document.getElementById('cv').files[0];
+                if (!cvFile) {
+                    alert('Please upload your CV');
+                    return;
+                }
+                formData.append('cv', cvFile);
+            }
+
             setLoading(registerBtn, true, 'Registering...');
 
             try {
-                const data = await apiFetch('/api/auth/register', 'POST', { email, password, role, name });
+                const data = await apiFetch('/api/auth/register', 'POST', formData);
+                
+                if (data.status === 'pending') {
+                    alert('Registration successful! Since you are an instructor, your account is pending admin approval. You cannot log in until approved.');
+                    // Switch back to login tab or clear form
+                    registerForm.reset();
+                    document.querySelector('.auth-tabs button[data-tab="login"]').click();
+                    return;
+                }
+
                 localStorage.setItem('token', data.token);
                 localStorage.setItem('role', data.role);
                 localStorage.setItem('userId', data.id);

@@ -548,16 +548,23 @@
     function updateAuthMenu() {
       const token = localStorage.getItem('token');
       const role = localStorage.getItem('role');
-      const authLink = document.querySelector('nav a[href="auth.html"]');
+      const authLink = document.getElementById('authMenuLink');
+      const signupLinks = document.querySelectorAll('.btn-signup, .btn-cta-signup');
 
       if (token && role) {
-        authLink.textContent = 'Dashboard';
-        authLink.href = role === 'admin' ? 'admin-dashboard.html' :
-          role === 'instructor' ? 'instructor-dashboard.html' :
-            'student-dashboard.html';
+        if (authLink) {
+            authLink.textContent = 'Dashboard';
+            authLink.href = role === 'admin' ? 'admin-dashboard.html' :
+            role === 'instructor' ? 'instructor-dashboard.html' :
+                'student-dashboard.html';
+        }
+        signupLinks.forEach(link => link.style.display = 'none');
       } else {
-        authLink.textContent = 'Login';
-        authLink.href = 'auth.html';
+        if (authLink) {
+            authLink.textContent = 'Login';
+            authLink.href = 'auth.html';
+        }
+        signupLinks.forEach(link => link.style.display = 'inline-flex');
       }
     }
 
@@ -579,6 +586,20 @@
           }
           return true;
         });
+
+        let myBookings = [];
+        const token = localStorage.getItem('token');
+        if (token && localStorage.getItem('role') === 'student') {
+            try {
+                const bkRes = await fetch('/api/bookings', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (bkRes.ok) myBookings = await bkRes.json();
+            } catch (e) {
+                console.error('Failed fetching user bookings', e);
+            }
+        }
+        const bookedClassIds = new Set(myBookings.filter(b => b.status !== 'cancelled').map(b => b.class_id));
 
         const container = document.getElementById('featuredClassesGrid');
         container.innerHTML = '';
@@ -616,9 +637,15 @@
                   <i class="fas fa-users" style="font-size:0.75rem;"></i>
                   ${spotsLeft} spot${spotsLeft !== 1 ? 's' : ''} left
                 </div>
+                ${bookedClassIds.has(cls.id) ? `
+                <button class="btn-book-now" style="background: rgba(46, 204, 113, 0.2); color: #2ecc71; border: 1px solid #2ecc71; cursor: default; pointer-events: none;">
+                  <i class="fas fa-check-circle"></i> Already Booked
+                </button>
+                ` : `
                 <button class="btn-book-now" onclick="bookClass(${cls.id})">
                   <i class="fas fa-bolt"></i> Book Now
                 </button>
+                `}
               </div>
             </div>`;
         }
@@ -735,19 +762,15 @@
 
     function bookClass(classId) {
       if (localStorage.getItem('token')) {
-        fetch('/api/bookings/book', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${localStorage.getItem('token')}`
-          },
-          body: JSON.stringify({ class_id: classId })
-        })
-          .then(res => res.json())
-          .then(data => alert(data.msg || 'Class booked successfully!'))
-          .catch(err => alert('Error booking: ' + err.message));
+        const role = localStorage.getItem('role');
+        if (role !== 'student') {
+          alert('Only students can book classes.');
+          return;
+        }
+        localStorage.setItem('pendingBookingClassId', classId);
+        window.location.href = 'student-dashboard.html';
       } else {
-        localStorage.setItem('redirectAfterLogin', window.location.href);
+        localStorage.setItem('pendingBookingClassId', classId);
         window.location.href = 'auth.html';
       }
     }

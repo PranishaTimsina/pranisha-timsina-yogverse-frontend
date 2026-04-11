@@ -56,7 +56,7 @@ window.deleteClass = async function (id) {
 
 async function loadClasses() {
     try {
-        const res = await fetch('http://localhost:3000/api/classes', {
+        const res = await fetch('http://localhost:3000/api/classes/me', {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         if (!res.ok) throw new Error('Failed to fetch classes');
@@ -143,22 +143,7 @@ async function loadClasses() {
     }
 }
 
-async function bookClass(id) {
-    try {
-        const res = await fetch('http://localhost:3000/api/bookings/book', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${localStorage.getItem('token')}`
-            },
-            body: JSON.stringify({ class_id: id })
-        });
-        if (!res.ok) throw new Error('Booking failed');
-        alert('Class booked!');
-    } catch (err) {
-        alert('Error booking: ' + err.message);
-    }
-}
+
 
 document.addEventListener('DOMContentLoaded', () => {
     const closeBtn = document.getElementById('closeModalBtn');

@@ -139,22 +139,48 @@
       const token = localStorage.getItem('token');
       const role = localStorage.getItem('role');
       const authLink = document.getElementById('authMenuLink');
+      const signupLink = document.querySelector('.btn-signup');
 
       if (token && role) {
-        authLink.textContent = 'Dashboard';
-        authLink.href = role === 'admin' ? 'admin-dashboard.html' :
-          role === 'instructor' ? 'instructor-dashboard.html' :
-            'student-dashboard.html';
+        if (authLink) {
+            authLink.textContent = 'Dashboard';
+            authLink.href = role === 'admin' ? 'admin-dashboard.html' :
+            role === 'instructor' ? 'instructor-dashboard.html' :
+                'student-dashboard.html';
+        }
+        if (signupLink) signupLink.style.display = 'none';
       } else {
-        authLink.textContent = 'Login';
-        authLink.href = 'auth.html';
+        if (authLink) {
+            authLink.textContent = 'Login';
+            authLink.href = 'auth.html';
+        }
+        if (signupLink) signupLink.style.display = 'inline-flex';
       }
     }
 
+    let userBookedIds = new Set();
+
     async function loadAllClasses() {
       try {
-        const res = await fetch('/api/classes');
-        allClasses = await res.json();
+        const token = localStorage.getItem('token');
+        const role = localStorage.getItem('role');
+        
+        const promises = [fetch('/api/classes').then(r => r.json())];
+        if (token && role === 'student') {
+            promises.push(
+                fetch('/api/bookings', { headers: { 'Authorization': `Bearer ${token}` } })
+                .then(r => r.ok ? r.json() : [])
+                .catch(() => [])
+            );
+        }
+
+        const results = await Promise.all(promises);
+        allClasses = results[0];
+        
+        if (results[1]) {
+            userBookedIds = new Set(results[1].filter(b => b.status !== 'cancelled').map(b => b.class_id));
+        }
+
         renderClasses(allClasses);
       } catch (err) {
         console.error('Classes error:', err);
@@ -197,7 +223,13 @@
               <p style="color: #d7bdf5; font-size: 0.95rem; margin-bottom: 0.4rem;"><i class="far fa-calendar-alt"></i> ${displayDate} | <i class="far fa-clock"></i> ${displayTime}</p>
               <p style="font-size: 0.95rem; margin-bottom: 0.4rem;">Duration: ${cls.duration} min | Fee: NPR ${cls.fee}</p>
               <p style="font-size: 0.95rem; margin-bottom: 1rem;">Spots: ${cls.max_seats - (cls.booked || 0)}/${cls.max_seats}</p>
+              ${userBookedIds.has(cls.id) ? `
+              <button class="btn-book-now" style="background: rgba(46, 204, 113, 0.2); color: #2ecc71; border: 1px solid #2ecc71; cursor: default; pointer-events: none;">
+                <i class="fas fa-check-circle"></i> Already Booked
+              </button>
+              ` : `
               <button class="btn-book-now" onclick="bookClass(${cls.id})">Book Now</button>
+              `}
             </div>
           </div>
         `;
@@ -228,19 +260,13 @@
 
     function bookClass(classId) {
       if (localStorage.getItem('token')) {
-        fetch('/api/bookings/book', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${localStorage.getItem('token')}`
-          },
-          body: JSON.stringify({ class_id: classId })
-        })
-          .then(res => res.json())
-          .then(data => {
-            alert(data.msg || 'Class booked successfully!');
-          })
-          .catch(err => alert('Error booking: ' + err.message));
+        const role = localStorage.getItem('role');
+        if (role !== 'student') {
+          alert('Only students can book classes.');
+          return;
+        }
+        localStorage.setItem('pendingBookingClassId', classId);
+        window.location.href = 'student-dashboard.html';
       } else {
         localStorage.setItem('pendingBookingClassId', classId);
         window.location.href = 'auth.html';

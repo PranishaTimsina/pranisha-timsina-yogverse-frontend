@@ -7,6 +7,7 @@
   <title>Admin Dashboard - YOGVERSE</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body class="dashboard-body">
@@ -23,11 +24,20 @@
         <a href="#" data-section="manage-users" class="sidebar-link">
           <i class="fas fa-users"></i> Manage Users
         </a>
+        <a href="#" data-section="reports" class="sidebar-link">
+          <i class="fas fa-chart-pie"></i> Reports & Analytics
+        </a>
         <a href="#" data-section="bookings" class="sidebar-link">
           <i class="fas fa-book"></i> Bookings
         </a>
+        <a href="#" data-section="pending-instructors" class="sidebar-link">
+          <i class="fas fa-user-clock"></i> Pending Instructors
+        </a>
         <a href="chat.html" class="sidebar-link">
           <i class="fas fa-comments"></i> Chat Support
+        </a>
+        <a href="profile.html" class="sidebar-link">
+          <i class="fas fa-user"></i> My Profile
         </a>
         <div class="sidebar-separator"></div>
         <a href="#" onclick="logout()" class="sidebar-link logout">
@@ -86,6 +96,45 @@
             </div>
             <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #a5b1c2;"><i class="fas fa-chart-line"
                 style="color: #2ecc71;"></i> User reservations</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pending-instructors" class="dashboard-section">
+        <div class="section-header">
+          <h1>Pending Instructors</h1>
+        </div>
+        <div id="pendingContainer" class="content-grid"></div>
+      </section>
+
+      <section id="reports" class="dashboard-section">
+        <div class="section-header">
+          <h1>Reports & Analytics</h1>
+        </div>
+        <div class="content-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; padding-bottom: 2rem;">
+          <div class="class-card" style="padding: 1.5rem; background: rgba(30,30,30,0.6);">
+            <h3 style="margin-bottom: 1rem; color: #d7bdf5; text-align: center;">User Roles Distribution</h3>
+            <div style="position: relative; height: 300px; width: 100%;">
+              <canvas id="userRolesChart"></canvas>
+            </div>
+          </div>
+          <div class="class-card" style="padding: 1.5rem; background: rgba(30,30,30,0.6);">
+            <h3 style="margin-bottom: 1rem; color: #aed6f1; text-align: center;">Bookings By Class Type</h3>
+            <div style="position: relative; height: 300px; width: 100%;">
+              <canvas id="bookingsByTypeChart"></canvas>
+            </div>
+          </div>
+          <div class="class-card" style="padding: 1.5rem; background: rgba(30,30,30,0.6); grid-column: 1 / -1;">
+            <h3 style="margin-bottom: 1rem; color: #abebc6; text-align: center;">Booking Volume Over Time</h3>
+            <div style="position: relative; height: 350px; width: 100%;">
+              <canvas id="bookingTrendsChart"></canvas>
+            </div>
+          </div>
+          <div class="class-card" style="padding: 1.5rem; background: rgba(30,30,30,0.6);">
+            <h3 style="margin-bottom: 1rem; color: #f9e79f; text-align: center;">Bookings by Payment Method</h3>
+            <div style="position: relative; height: 300px; width: 100%;">
+              <canvas id="bookingsByPaymentChart"></canvas>
+            </div>
           </div>
         </div>
       </section>
@@ -299,6 +348,16 @@
             <option value="student">Student</option>
             <option value="instructor">Instructor</option>
             <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="user-status-group" style="display:none;">
+          <label for="user-status">Status *</label>
+          <select id="user-status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="pending">Pending (Awaiting Approval)</option>
+            <option value="rejected">Rejected</option>
           </select>
         </div>
 
